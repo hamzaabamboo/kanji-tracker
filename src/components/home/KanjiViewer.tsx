@@ -32,8 +32,8 @@ export const KanjiViewer = (props: {
         <HStack flexWrap="wrap">
             <Button size="sm" onClick={() => copy(know)}>Copy known</Button> 
             {notKnow.length !== 0 && <Button size="sm" onClick={() => copy(notKnow)}>Copy not known</Button> }
-            <Button colorScheme="red" size="sm" onClick={() => setKnownKanji(data.join(""))}>Select All</Button> 
-            <Button colorScheme="red" size="sm" onClick={() => removeKnownKanji(data.join(""))}>Select None</Button>
+            <Button colorScheme="red" bgColor="red.600" size="sm" onClick={() => setKnownKanji(data.join(""))}>Select All</Button> 
+            <Button colorScheme="red" bgColor="red.600" size="sm" onClick={() => removeKnownKanji(data.join(""))}>Select None</Button>
         </HStack>
         <HStack spacing={2} mb={6} flexWrap="wrap">
             {data

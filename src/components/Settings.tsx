@@ -33,6 +33,7 @@ export const Settings = (props: {}) => {
       <Divider />
       <Heading>Bulk Add words</Heading>
       <Textarea
+        aria-label="Bulk Add words"
         w="full"
         value={words}
         onChange={(e) =>
@@ -40,13 +41,13 @@ export const Settings = (props: {}) => {
         }
       />
       <HStack>
-        <Button colorScheme="green" disabled={words.length === 0} onClick={() => {
+        <Button colorScheme="green" bgColor="green.600" disabled={words.length === 0} onClick={() => {
             setKnownKanji(words)
             toast({ title: "Added"})
         }}>
           Add
         </Button>
-        <Button colorScheme="red" disabled={words.length === 0} onClick={() => {
+        <Button colorScheme="red" bgColor="red.600" disabled={words.length === 0} onClick={() => {
             removeKnownKanji(words)
             toast({ title: "Removed"})
         }}>
@@ -54,7 +55,7 @@ export const Settings = (props: {}) => {
         </Button>
       </HStack>
       <Heading>All Kanji Known</Heading>
-      <Textarea w="full" value={knownKanji} />
+      <Textarea aria-label="All Kanji Known" w="full" value={knownKanji} />
       <Box>
         <Button onClick={() => {
             navigator.clipboard.writeText(knownKanji)
@@ -66,13 +67,13 @@ export const Settings = (props: {}) => {
       <Divider />
       <Heading>Danger Zone</Heading>
       <HStack>
-        <Button colorScheme="red" onClick={() => {
+        <Button colorScheme="red" bgColor="red.600" onClick={() => {
             addAllJoyo()
             toast({ title: "All Joyo Added"})
         }}>
           Add All Joyo Kanji
         </Button>
-        <Button colorScheme="red" onClick={() => {
+        <Button colorScheme="red" bgColor="red.600" onClick={() => {
            removeAllKanji()
            toast({ title: "All Joyo Removed"})
         }}>

@@ -69,7 +69,7 @@ export const Summary = (props: {}) => {
                   {s.progress}/{s.total} (
                   {Math.round((s.progress / s.total) * 100)})
                 </Text>
-                <Progress w="full" value={(s.progress / s.total) * 100} />
+                <Progress aria-label={s.title} w="full" value={(s.progress / s.total) * 100} />
               </Stack>
             </AccordionButton>
             <AccordionPanel>
@@ -85,6 +85,7 @@ export const Summary = (props: {}) => {
                         </Text>
                       </Stack>
                       <Progress
+                        aria-label={i.title}
                         width="full"
                         value={(i.progress / i.total) * 100}
                       />
@@ -98,7 +99,7 @@ export const Summary = (props: {}) => {
         ))}
       </Accordion>
       <Heading>All Kanji</Heading>
-      <Textarea value={knownKanji} />
+      <Textarea aria-label="All Kanji" value={knownKanji} />
       <Box>
       <Button onClick={() => {
             navigator.clipboard.writeText(knownKanji)

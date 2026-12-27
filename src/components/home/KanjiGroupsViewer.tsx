@@ -36,7 +36,7 @@ export const KanjiGroupsViewer = (props: {
               <AccordionButton>
                 <HStack>
                   <Heading>{title}</Heading>
-                  <Progress value={percent} />
+                  <Progress aria-label={title} value={percent} />
                   <HStack><Text>{known.length}/{kanjis.length} ({Math.round(percent)}%) known</Text></HStack>
                 </HStack>
               </AccordionButton>
