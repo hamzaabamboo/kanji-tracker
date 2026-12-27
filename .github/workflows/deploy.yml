@@ -14,13 +14,13 @@ jobs:
           persist-credentials: false
 
       - name: Cache  💾
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: ${{ github.workspace }}/.next/cache
           key: ${{ runner.os }}-nextjs-v3-${{ hashFiles('**/pnpm-lock.json') }}
 
       - name: Install and Build 🔧
-        uses: pnpm/action-setup@v2 
+        uses: pnpm/action-setup@v4
         with:
           version: 8.4.0
 
