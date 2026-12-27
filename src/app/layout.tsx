@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { RELOAD_ON_MISSING_FILE } from '@/utils/reloadScript'
 import { Providers } from './chakra-providers'
 
 export const metadata: Metadata = {
@@ -13,6 +14,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: RELOAD_ON_MISSING_FILE }} />
+      </head>
       <body>
         <Providers>
           {children}
